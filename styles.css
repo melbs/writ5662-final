@@ -1,0 +1,148 @@
+
+body {
+    margin: 0;
+    background-color: #f8fafc;
+    color: #1f2937;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: #1e293b;
+    margin-top: 0;
+}
+
+a {
+    color: #0d9488;
+}
+
+/* Header & Navigation Bar */
+header {
+    background-color: #1e293b;
+    padding: 1em 1.5em;
+}
+
+header nav {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.site-brand {
+    color: #ffffff;
+    font-size: 1.2em;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.25em;
+}
+
+header nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+}
+
+header nav a:hover,
+header nav a.active {
+    color: #5eead4;
+    font-weight: 700;
+}
+
+/* Main Content Area */
+main {
+    max-width: 960px;
+    margin: 2em auto;
+    padding: 0 1.5em;
+}
+
+.hero {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid #0d9488;
+    padding: 1.5em;
+    margin-bottom: 1.5em;
+    border-radius: 6px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25em;
+}
+
+.content-card {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 1.5em;
+    margin-bottom: 1.5em;
+    border-radius: 6px; 
+}
+
+.button {
+    display: inline-block;
+    background-color: #0d9488;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0.5em 1em;
+    border-radius: 4px;
+}
+
+.button:hover {
+    background-color: #0f766e;
+}
+
+kbd {
+    background-color: #eef2f6;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    padding: 0.1em 0.4em;
+    font-weight: 700;
+    border-radius: 4px;
+}
+
+code {
+    background-color: #f1f5f9;
+    padding: 0.1em 0.35em;
+}
+
+details {
+    margin-top: 1em;
+    border: 1px solid #cbd5e1;
+    padding: 0.75em 1em;
+    background-color: #f8fafc;
+    border-radius: 6px;
+}
+
+summary {
+    font-weight: 700;
+    color: #1e293b;
+    cursor: pointer;
+}
+
+/* Footer */
+footer {
+    background-color: #1e293b;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 1.25em;
+    margin-top: 3em;
+    font-size: 0.9em;
+}
+
+footer p {
+    margin: 0;
+}
+
+footer a {
+    color: #5eead4;
+}
