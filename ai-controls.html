@@ -20,26 +20,120 @@
         </header>
 
         <main>
-            <section class="hero">
-                <h1>AI Controls</h1>
+            <section class="intro-box">
+                <h1>Managing Gemini and Google AI Features in Google Search (AI Mode, AI Overviews, and Lens)</h1>
                 <p>
-                    Shell test page! tomorrow I will add my bio, page cards, and content.
+                    There is no single global switch to manage all Gemini and Google AI features. Instead, Google Admins can combine Admin console service controls, Chrome user settings, and URL blocking to align Gemini and Google Search AI features with their organization's AI policy. These settings are available across all Google Workspace for Education editions.
                 </p>
             </section>
 
             <article class="content-card">
-                <h2>Style preview</h2>
-                <p>
-                    here is how a technical click path looks with my styles:
-                    <kbd>Admin Console</kbd> &rarr; <kbd>Directory</kbd> &rarr; <kbd>Groups</kbd>.
-                </p>
-                <p><a class="button" href="groups.html">Sample Button</a></p>
+                <h2>Managing the Gemini App</h2>
+                <p> Turning the standalone Gemini app (<code>gemini.google.com</code>) on or off does <em>not</em> affect Google Search.</p>
+                <ol>
+                    <li>In the Google Admin console, go to <kbd>AI and agents &gt; Settings &gt; Gemini app &gt; </kbd> Select the service status box</li>
+                    <li>Select your target Organizational Unit (OU) or Access Group</li>
+                    <li>Set the service status to ON or OFF to match your organization's policy, then click <strong>Save</strong></li>
+                </ol>
 
                 <details>
-                    <summary>Test native accordian (click here) </summary>
-                    <p>Built with <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> from Week 3.</p>
+                    <summary>Tip: Use an Access Group</summary>
+                    <p>While Organizational Units are the primary method to turn ON and OFF services, an Access Group can also be utlized to provide an even granular targeted set of users. You use a normal Google Group within your admin console. It is recommended that you apply a <strong>security label</strong> to Access Groups.</p>
                 </details>
+
             </article>
+
+            <article class="content-card">
+                <h2>Managing AI Mode in Google Search</h2>
+                <p>AI Mode is Google Search's interactive, conversational AI experience. Managing AI Mode takes two steps: a Chrome user setting to remove AI Mode from Chrome's search bars, and URL blocking to restrict it on google.com.</p>
+
+                <h3>Step 1: Configure Chrome User Settings for AI Mode</h3>
+                <ol>
+                    <li>Go to <kbd>Devices &gt; Chrome &gt; Settings &gt; Users & browsers</kbd> </li>
+                    <li>Select your target OU or Group and locate <a href="https://admin.google.com/ac/chrome/settings/user/details/ai_mode_settings_setting_group">Google AI Mode integrations</a></li>
+                    <li>Set the policy to Do not allow and click <strong>Save</strong></li>
+                </ol>
+
+                <aside class="callout">
+                    <p><strong>Note:</strong> This removes AI Mode from Chrome's address bar (Omnibox) and New Tab page search box, but it does <em>not</em>remove AI Mode on the <code>google.com</code> search page.</p>
+                </aside>
+
+                <h3>Step 2: Block AI Mode on Google.com via URL Blocking</h3>
+                <ol>
+                    <li>Go to <kbd>Devices &gt; Chrome &gt; Settings &gt; Users & browsers &gt; URL blocking</kbd></li>
+                    <li>Select your target OU or Group and add <code>*?udm=50</code> to the <strong>URL blocklist</strong>, then click <strong>Save</strong></li>
+                </ol>
+
+                 <aside class="callout">
+                    <p><strong>Note:</strong> The AI Mode button will still appear on google.com, but clicking it displays a blocked-page message. URL blocking is a workaround and may not block AI Mode consistently in every scenario—Google can change URL parameters without notice, and certain search behaviors may not pass the blocked parameter.</p>
+                </aside>
+
+                </article>
+
+                <article class="content-card">
+                <h2>Managing Google Lens</h2>
+                <p>Google Lens provides AI-powered visual search and screen-analysis tools across Chrome and Google Search. Managing Lens takes two steps: Chrome user settings and URL blocking.</p>
+
+                <h3>Step 1: Configure Chrome User Settings for Google Lens</h3>
+                <ol>
+                    <li>Go to <kbd>Devices &gt; Chrome &gt; Settings &gt; Users & browsers</kbd></li>
+                    <li>Select your target OU or Group and configure the following settings:</li>
+                    <ul>
+                        <li>Google Lens Overlay (User experience): Set to Do not allow Google Lens overlay</li>
+                        <li>New Tab page Google Lens button: Set to Do not show</li>
+                        <li>Google Lens region search: Set to Disable</li>
+                        <li>Lens Gallery App integration (ChromeOS): Set to Disable / Do not allow</li>
+                        <li>Google AI Mode content sharing: Set to Do not allow</li>
+                    </ul>
+                    <li>Click <strong>Save</strong></li>
+                </ol>
+
+                <h3>Step 2: Block Google Lens Search via URL Blocking</h3>
+                <ol>
+                    <li>Go to <kbd>Devices &gt; Chrome &gt; Settings &gt; Users & browsers &gt; URL blocking</kbd></li>
+                    <li>Select your target OU or Group, add the following entries to the URL blocklist:</li>
+                    <ul>
+                        <li><code>*?udm=26</code></li>
+                        <li><code>lens.google.com</code></li>
+                    </ul>
+                    <li>Click <strong>Save</strong></li>
+                </ol>
+
+                <aside class="callout">
+                    <p><strong>Note:</strong> Chrome manages Google Lens across multiple settings—the New Tab page policy <em>only</em> hides the Lens shortcut on the New Tab page search box, while Google Lens Overlay and Google Lens region search control Lens features on webpages. As with AI Mode, URL blocking (*?udm=26) is a workaround and Google may update search parameters without notice.</p>
+                </aside>
+                </article>
+
+                <article class="content-card">
+                <h2>Limiting Default AI Overviews in Google Search (Optional Workaround)</h2>
+                <p>AI Overviews are the AI-generated summaries that appear at the top of standard Google Search results. There is no native Admin console setting to disable them, but as a workaround, you can set Chrome's default Omnibox search engine to Google's Web tab so AI Overviews do not appear automatically on initial Omnibox searches.</p>
+
+                 <ol>
+                    <li>Go to <kbd>Devices &gt; Chrome &gt; Settings &gt; Users & browsers</kbd></li>
+                    <li>Select your target OU or Group, search for Omnibox, and open Omnibox search provider</li>
+                    <li>Select Lock the Omnibox search provider settings to the values below and enter:</li>
+                    <ul>
+                        <li>Omnibox search provider name: Web Search (or your preferred name)</li>
+                        <li>Omnibox search provider keyword: <code>@web</code></li>
+                        <li>Omnibox search provider search URL: <code>{google:baseURL}search?q={searchTerms}&amp;udm=14</code></li>
+                    </ul>
+                    <li>Click <strong>Save</strong></li>
+                </ol>
+
+                <aside class="callout">
+                    <p><strong>Note:</strong>This workaround <em>only</em> applies to searches started from Chrome's address bar (Omnibox); users can still click the All tab or go directly to google.com to view standard results and AI Overviews.</p>
+                </aside>
+                </article>
+
+                <article class="content-card">
+                <h2>Additional Considerations</h2>
+                <ul>
+                    <li><strong>Third-party web filters:</strong> Because Admin console controls have limits on Google Search pages and URL-blocking workarounds can change, review your web filtering provider's documentation to see what additional AI Search controls are supported.</li>
+                    <li><strong>Other Google AI tools:</strong> Gemini features inside Workspace apps (such as Docs, Gmail, and Classroom) and Gemini Notebook are managed through separate Admin console settings.</li>
+                </ul>
+
+            </article>
+            <p><a class="button" href="groups.html">Next Guide: Google Groups</a></p>
         </main>
 
         <footer>
