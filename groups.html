@@ -19,27 +19,71 @@
             </nav>
         </header>
 
-        <main>
+       <main>
             <section class="intro-box">
-                <h1>Google Groups</h1>
-                <p>
-                    Shell test page! tomorrow I will add my bio, page cards, and content.
-                </p>
+                <h1>The Power of Google Groups</h1>
+                <p>Organizational Units (OUs) set the baseline for your district, but moving users between OUs just to grant one-off exceptions creates a messy directory. Google Groups give K-12 admins a precision layer for controlling service access, overriding Chrome policies, and keeping domain permissions clean without disrupting your OU structure.</p>
             </section>
 
             <article class="content-card">
-                <h2>Style preview</h2>
-                <p>
-                    here is how a technical click path looks with my styles:
-                    <kbd>Admin Console</kbd> &rarr; <kbd>Directory</kbd> &rarr; <kbd>Groups</kbd>.
-                </p>
-                <p><a class="button" href="groups.html">Sample Button</a></p>
+                <h2>Turning Services On with Access Groups</h2>
+                <p> Access Groups let you turn a Google service ON for a targeted set of users across different OUs—such as giving a pilot group of teachers access to a tool that remains OFF for the rest of Staff.</p>
+                <ol>
+                    <li>In the Google Admin console, go to <kbd>Apps &gt; Overview</kbd> and select the service category (such as Google Workspace or Additional Google services).</li>
+                    <li>Confirm the service is set to <strong>OFF</strong> for the target users' Organizational Units.</li>
+                    <li>In the left panel under Groups, search for and select your Access Group.</li>
+                    <li>Set the Service status to ON, then click Save.</li>
+                </ol>
+
+                 <aside class="callout">
+                    <p><strong>Note:</strong> Access Groups can <em>only</em> turn a service <strong>ON</strong>—they <em>cannot</em> turn a service <strong>OFF</strong> for a user whose OU already has it enabled. Groups created by users at <code>groups.google.com</code> cannot be used as Access Groups; they must be created in the Admin console, through Directory Sync, or via the API.</p>
+                </aside>
+            </article>
+
+            <article class="content-card">
+                <h2>Applying Chrome Policies with Configuration Groups</h2>
+                <p>Many Chrome user and browser settings can be applied directly to a group. Because group-level Chrome settings override a user's OU settings, Configuration Groups are ideal for managing exceptions—like granting specific students or staff different extensions or URL permissions—without building extra OUs.</p>
+
+                <ol>
+                    <li>Go to <kbd>Devices &gt; Chrome &gt; Settings &gt; Users &amp; browsers</kbd>.</li>
+                    <li>In the left panel, select Groups and search for your target Configuration Group.</li>
+                    <li>Locate the Chrome setting you want to customize (such as <strong>URL blocking</strong> or <strong>Apps &amp; extensions</strong>) and configure the policy.</li>
+                    <li>Click <strong>Save</strong>.</li>
+                </ol>
 
                 <details>
-                    <summary>Test native accordian (click here) </summary>
-                    <p>Built with <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> from Week 3.</p>
+                    <summary>Tip: Check Group Priority Order</summary>
+                    <p>If a user belongs to more than one Configuration Group that sets the same Chrome policy, the Admin console applies whichever group sits higher in your priority order. Keep exception groups focused on a single purpose so troubleshooting stays straightforward.</p>
                 </details>
-            </article>
+                </article>
+
+                <article class="content-card">
+                <h2>Protecting Admin Groups with Security Labels</h2>
+                <p>Any group that controls service access, Chrome policies, or sensitive Drive permissions should be marked as a <strong>Security Group</strong> so it <em>cannot</em> be accidentally edited or repurposed as a casual mailing list.</p>
+
+                <ol>
+                    <li>Go to <kbd>Directory &gt; Groups</kbd> and click the name of your group.</li>
+                    <li>Open <strong>Group Information</strong> and click <strong>Labels</strong>.</li>
+                    <li>Check the <strong>Security box</strong> and click <strong>Save</strong>.</li>
+                </ol>
+
+                <aside class="callout">
+                    <p><strong>Note:</strong> Applying the Security label is permanent and <em>cannot</em> be removed. It lets you restrict lower-level group admins from editing security group membership, makes security groups easy to sort in the Admin console, and is required if you want to use a Dynamic Group as an Access Group.</p>
+                </aside>
+                </article>
+
+                <article class="content-card">
+                <h2>Domain Hygiene and Group Governance</h2>
+                <p>A few upfront settings keep Google Groups organized and prevent unmanaged group sprawl across your district.</p>
+
+                 <ul>
+                    <li><strong>Lock down group creation:</strong> Go to <kbd>Apps &gt; Google Workspace &gt; Groups for Business &gt; Sharing settings</kbd>, set access to Private, and restrict creation to Only organization admins can create groups so students and staff cannot spin up unmanaged lists.</li>
+                    <li><strong>Use clear naming prefixes:</strong> Start admin-managed group addresses with consistent tags like <code>ACCESS_</code> or <code>CONFIG_</code> (for example, <code>ACCESS_gemini-pilot@your-district.edu</code>) so you can filter them quickly in <kbd>Directory &gt; Groups</kbd> using <kbd>>Add a filter &gt; Group email</kbd>.</li>
+                    <li><strong>Audit membership before troubleshooting:</strong> Use Inspect groups in <kbd>Directory &gt; Groups</kbd> to list every group a user belongs to when diagnosing unexpected app access or Chrome policies.</li>
+                </ul>
+                </article>
+
+            <p><a class="button" href="security.html">Next Guide: Essential Security</a></p>
         </main>
 
         <footer>
