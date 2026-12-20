@@ -110,12 +110,28 @@ kbd {
     border: 1px solid #cbd5e1;
     padding: 0.1em 0.4em;
     font-weight: 700;
+    font-family: inherit;
+    font-size: 0.9em;
     border-radius: 4px;
 }
 
 code {
     background-color: #f1f5f9;
     padding: 0.1em 0.35em;
+    font-size: 0.9em;
+    border-radius: 4px;
+}
+
+ol li {
+    margin-bottom: 0.5em;
+}
+
+.callout {
+    background-color: #f0fdfa;
+    border-left: 4px solid #0d9488;
+    padding: 1em 1.25em;
+    margin: 1.25em 0;
+    border-radius: 4px;
 }
 
 details {
