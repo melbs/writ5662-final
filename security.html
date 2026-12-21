@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <meta charset="UTF-8">
         <title>Essential Security | Melissa Benson</title>
         <link rel="stylesheet" href="styles.css">
     </head>
@@ -21,26 +22,78 @@
 
         <main>
             <section class="intro-box">
-                <h1>Security</h1>
-                <p>
-                    Shell test page! tomorrow I will add my bio, page cards, and content.
-                </p>
+                <h1>Essential Admin Security</h1>
+                <p>Proactive K-12 domain security starts with locking down default sharing and app permissions before passive oversharing becomes an active incident. This guide covers high-impact Admin console safeguards for Drive, third-party apps, and admin accounts, followed by rapid-response workflows in the Security Investigation Tool.</p>
             </section>
 
             <article class="content-card">
-                <h2>Style preview</h2>
-                <p>
-                    here is how a technical click path looks with my styles:
-                    <kbd>Admin Console</kbd> &rarr; <kbd>Directory</kbd> &rarr; <kbd>Groups</kbd>.
-                </p>
-                <p><a class="button" href="groups.html">Sample Button</a></p>
+                <h2>Locking Down Drive Sharing Defaults</h2>
+                <p> Open Drive defaults make it easy for students and staff to accidentally expose sensitive files to the public web. Tightening sharing settings by Organizational Unit stops passive oversharing before it starts.</p>
+                <ol>
+                    <li>In the Google Admin console, go to <kbd>Apps &gt; Google Workspace &gt; Drive and Docs &gt; Sharing settings</kbd>.</li>
+                    <li>Select your student Organizational Unit (OU) in the left panel.</li>
+                    <li>Under <strong>Sharing outside of your organization</strong>, set <strong>external sharing</strong> to <strong>OFF</strong> (or <strong>Allowlisted domains</strong> only for approved partners).</li>
+                    <li>Under <strong>Access Checker</strong> and <strong>default link sharing</strong>, avoid letting new files default to <strong>Anyone with the link</strong>, then click <strong>Save</strong>.</li>
+                </ol>
+
+                 <aside class="callout">
+                    <p><strong>Note:</strong> Restricting external sharing prevents new oversharing, but it does <em>not</em> automatically remove public links that were already created in the past. Use Drive audit logs or the Investigation Tool to find and revoke existing public links.</p>
+                </aside>
+            </article>
+
+            <article class="content-card">
+                <h2>Controlling Third-Party App Access (API Controls)</h2>
+                <p>By default, users can click "Sign in with Google" on unvetted websites and grant third-party apps access to district Drive, Gmail, or Classroom data. API controls let you block unconfigured apps and allow only district-approved tools.</p>
+
+                <ol>
+                    <li>Go to <kbd>Security &gt; Access and data control &gt; API controls</kbd>.</li>
+                    <li>Click the <strong>Settings card</strong>, open <strong>Unconfigured third-party apps</strong>, select <strong>Don't allow users to access any third-party apps with their account</strong>, and click <strong>Save</strong>.</li>
+                    <li>Return to API controls and click <strong>Manage Third-Party App Access</strong>.</li>
+                    <li>Review <strong>Accessed apps</strong> to identify tools your district already uses, mark approved apps as <strong>Trusted</strong>, and click <strong>Save</strong>.</li>
+                </ol>
 
                 <details>
-                    <summary>Test native accordian (click here) </summary>
-                    <p>Built with <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> from Week 3.</p>
+                    <summary>Tip: Add a Custom Blocked-App Message</summary>
+                    <p>Inside the Settings card under <strong>API controls</strong>, turn on <strong>User message</strong> to display a custom notice—such as a link to your district's software approval form—whenever a teacher or student tries to sign in to an unapproved app.</p>
                 </details>
-            </article>
+                </article>
+
+                <article class="content-card">
+                <h2>Enforcing 2-Step Verification and Least-Privilege Roles</h2>
+                <p>A single compromised Super Admin account can put your entire district domain at risk. Pair mandatory 2-Step Verification (2SV) with role-based admin delegation to shrink your attack surface.</p>
+
+                <ol>
+                    <li>Go to <kbd>Security &gt; Authentication &gt; 2-step verification</kbd> and select your Admin or Staff OU.</li>
+                    <li>Check <strong>Allow users to turn on 2-Step Verification</strong> and set <strong>Enforcement</strong> to <strong>On</strong>.</li>
+                    <li>Click <strong>Save</strong>.</li>
+                    <li>Go to <kbd>Account &gt; Admin roles</kbd> and audit who holds Super Admin privileges, moving routine IT tasks (like password resets or Chromebook management) to delegated roles.</li>
+                </ol>
+
+                <aside class="callout">
+                    <p><strong>Note:</strong> Never use a Super Admin account for daily email, web browsing, or Classroom tasks. Keep a dedicated admin account protected with phishing-resistant 2SV (such as a hardware security key) and limit Super Admin access to <em>only</em> the staff who truly need it.</p>
+                </aside>
+                </article>
+
+                <article class="content-card">
+                <h2>Rapid Response with the Security Investigation Tool</h2>
+                <p>When a phishing email reaches staff inboxes or a sensitive file is shared outside your domain, the Security Investigation Tool lets admins search domain activity and run bulk remediation actions from one screen.</p>
+
+                 <ol>
+                    <li>Go to <kbd>Security &gt; Security center &gt; Investigation tool</kbd>.</li>
+                    <li>Choose a <strong>Data source</strong>—such as <strong>Gmail messages</strong> for phishing response or <strong>Drive log events</strong> for file-sharing audits.</li>
+                    <li>Click <strong>Add Condition</strong> to filter by sender, subject line, filename, or visibility, then click <strong>Search</strong>.</li>
+                    <li>Select the affected items in the results, open the <strong>Actions menu</strong>, and choose a remediation step (such as <strong>Delete message</strong> or <strong>Mark as phishing</strong>).</li>
+                </ol>
+
+                <details>
+                    <summary>Note: Licensing and Reviewer Safeguards</summary>
+                    <p>Full Investigation Tool remediation features require Google Workspace for Education Plus (or Enterprise editions). Inside the tool's settings, turn on Require a reviewer for bulk actions so a second administrator must approve large-scale deletions before they execute.</p>
+                </details>
+                </article>
+
+            <p><a class="button" href="ai-controls.html">Next Guide: AI Controls</a></p>
         </main>
+
 
         <footer>
             <p>
